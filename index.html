@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trường PTDTBT Tiểu học Chiềng Sơ</title>
+<style>
+    :root {
+        --primary: #0f6cbd;
+        --primary-dark: #0a4d8f;
+        --secondary: #f5a623;
+        --bg: #f4f7fb;
+        --surface: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --shadow: 0 10px 30px rgba(15, 28, 52, 0.08);
+        --radius: 16px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background: linear-gradient(to bottom, #f9fbff 0%, var(--bg) 100%);
+        color: var(--text);
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .top-bar {
+        background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+        color: #fff;
+        padding: 12px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .top-bar span {
+        font-size: 0.95rem;
+        opacity: 0.95;
+    }
+
+    .top-bar .top-actions a {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        margin-left: 6px;
+    }
+
+    header {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-inner {
+        width: min(1200px, 92%);
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        gap: 12px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .brand-logo {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e9f3ff, #d2e7ff);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: var(--primary-dark);
+    }
+
+    .brand h1 {
+        font-size: 1rem;
+        color: var(--primary-dark);
+        line-height: 1.2;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: var(--muted);
+        font-weight: 600;
+        transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+        color: var(--primary);
+    }
+
+    .nav-btn {
+        background: var(--primary);
+        color: #fff !important;
+        padding: 10px 16px;
+        border-radius: 999px;
+    }
+
+    .hero {
+        position: relative;
+        min-height: 520px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background:
+            linear-gradient(rgba(5, 26, 58, 0.72), rgba(5, 26, 58, 0.72)),
+            url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1400&q=80') center/cover;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 80px;
+        background: linear-gradient(to top, rgba(244, 247, 251, 1), rgba(244, 247, 251, 0));
+    }
+
+    .hero-content {
+        width: min(1200px, 92%);
+        margin: auto;
+        color: #fff;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: center;
+    }
+
+    .hero h2 {
+        font-size: clamp(2rem, 4vw, 3.7rem);
+        line-height: 1.1;
+        margin-bottom: 16px;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        max-width: 620px;
+        color: #eef6ff;
+        margin-bottom: 22px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero-actions a {
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 700;
+    }
+
+    .hero-actions .primary-btn {
+        background: var(--secondary);
+        color: #1f2937;
+    }
+
+    .hero-actions .outline-btn {
+        border: 1px solid #fff;
+        color: #fff;
+    }
+
+    .container {
+        width: min(1200px, 92%);
+        margin: auto;
+        padding: 64px 0;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        color: var(--primary-dark);
+        margin-bottom: 18px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        height: 4px;
+        width: 60%;
+        background: var(--secondary);
+        border-radius: 999px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin: 28px 0 0;
+    }
+
+    .stat-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 22px;
+        box-shadow: var(--shadow);
+        text-align: center;
+    }
+
+    .stat-card strong {
+        display: block;
+        font-size: 2rem;
+        color: var(--primary-dark);
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: center;
+    }
+
+    .card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+    }
+
+    .about-grid img {
+        width: 100%;
+        height: 430px;
+        object-fit: cover;
+        border-radius: var(--radius);
+    }
+
+    .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .news-item-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .news-item {
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .news-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 34px rgba(15, 28, 52, 0.14);
+    }
+
+    .news-item img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+    }
+
+    .news-body {
+        padding: 18px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #e8f3ff;
+        color: var(--primary-dark);
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+
+    .gallery-grid img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+
+    .contact-list p {
+        margin-bottom: 12px;
+        color: var(--muted);
+    }
+
+    .contact-card {
+        background: linear-gradient(180deg, #fff, #f9fbff);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+    }
+
+    footer {
+        background: #0a2747;
+        color: #dcecff;
+        text-align: center;
+        padding: 24px 16px;
+        margin-top: 32px;
+    }
+
+    @media (max-width: 980px) {
+        .hero-content,
+        .about-grid,
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .news-grid,
+        .gallery-grid,
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .top-bar {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .header-inner {
+            flex-direction: column;
+        }
+
+        .hero {
+            min-height: 460px;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero-actions {
+            justify-content: center;
+        }
+
+        .news-grid,
+        .gallery-grid,
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .brand h1 {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="top-bar">
+        <span>📍 Chiềng Sơ, tỉnh Điện Biên</span>
+        <div class="top-actions">
+            <a href="#lienhe">Liên hệ</a>
+            <a href="admin.html">Quản trị</a>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="#top">
+                <div class="brand-logo">C</div>
+                <h1>TRƯỜNG PTDTBT<br>TIỂU HỌC CHIỀNG SƠ</h1>
+            </a>
+            <nav>
+                <a href="#gioithieu">Giới thiệu</a>
+                <a href="#tintuc">Tin tức</a>
+                <a href="#hinhanh">Hình ảnh</a>
+                <a href="#lienhe">Liên hệ</a>
+                <a class="nav-btn" href="admin.html">Trang quản trị</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <div>
+                <h2>Chắp cánh ước mơ<br>cho học sinh thân yêu</h2>
+                <p>Trường PTDTBT Tiểu học Chiềng Sơ luôn đồng hành cùng học sinh trong môi trường học tập an toàn, sáng tạo và phát triển toàn diện tại tỉnh Điện Biên.</p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="#gioithieu">Tìm hiểu thêm</a>
+                    <a class="outline-btn" href="#tintuc">Xem tin tức</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="gioithieu" class="container">
+        <div class="about-grid">
+            <div class="card">
+                <h2 class="section-title">Giới thiệu</h2>
+                <p style="color: var(--muted); line-height: 1.8; margin-top: 18px;">
+                    Trường PTDTBT Tiểu học Chiềng Sơ là nơi mỗi học sinh được quan tâm, yêu thương và khích lệ phát triển năng lực bản thân. Nhà trường luôn chú trọng giáo dục đạo đức, kỹ năng sống, tinh thần trách nhiệm và tinh thần đoàn kết.
+                </p>
+                <p style="color: var(--muted); line-height: 1.8; margin-top: 12px;">
+                    Với phương châm “Học để biết, học để làm, học để chung sống và học để tự khẳng định mình”, nhà trường tạo dựng môi trường học tập tích cực, năng động và sáng tạo.
+                </p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80" alt="Học sinh học tập">
+        </div>
+    </section>
+
+    <section id="tintuc" class="container">
+        <h2 class="section-title">Tin tức &amp; Thông báo</h2>
+        <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <section id="hinhanh" class="container">
+        <h2 class="section-title">Thư viện ảnh</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Ảnh 1">
+            <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80" alt="Ảnh 2">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="Ảnh 3">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Ảnh 4">
+        </div>
+    </section>
+
+    <section id="lienhe" class="container">
+        <h2 class="section-title">Liên hệ</h2>
+        <div class="contact-grid">
+            <div class="contact-card contact-list">
+                <p><strong>Trường:</strong> PTDTBT Tiểu học Chiềng Sơ</p>
+                <p><strong>Địa chỉ:</strong> Chiềng Sơ, thành phố Sơn La</p>
+                <p><strong>Email:</strong> contact@chiengso.edu.vn</p>
+                <p><strong>Điện thoại:</strong> 0123 456 789</p>
+                <p><strong>Giờ làm việc:</strong> 7:00 - 17:00 (Thứ 2 - Thứ 7)</p>
+            </div>
+            <div class="contact-card">
+                <h3 style="margin-bottom: 10px;">Gửi tin nhắn</h3>
+                <p style="color: var(--muted);">Bạn có thể liên hệ với nhà trường để được hỗ trợ thêm thông tin về tuyển sinh, học tập và hoạt động ngoại khóa.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Trường PTDTBT Tiểu học Chiềng Sơ. All rights reserved.
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'schoolPosts';
+        const STATS_KEY = 'schoolStats';
+        const defaultPosts = [
+            {
+                id: 1,
+                title: 'Hoạt động ngoại khóa hè 2026',
+                category: 'Thông báo',
+                date: '15/06/2026',
+                excerpt: 'Các em học sinh sẽ tham gia nhiều hoạt động vui chơi, trải nghiệm và rèn kỹ năng cần thiết.',
+                content: 'Trong thời gian hè, trường tổ chức nhiều hoạt động trải nghiệm, vui chơi và rèn kỹ năng sống cho học sinh, giúp các em phát triển toàn diện hơn. Những hoạt động này không chỉ giúp các em thư giãn sau năm học mà còn tạo cơ hội để các em giao lưu và bồi dưỡng tinh thần trách nhiệm.',
+                image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                title: 'Ngày hội STEM dành cho học sinh tiểu học',
+                category: 'Sự kiện',
+                date: '12/06/2026',
+                excerpt: 'Những dự án sáng tạo và thử thách khoa học được tổ chức nhằm phát huy năng lực của học sinh.',
+                content: 'Ngày hội STEM là cơ hội để học sinh thể hiện sự sáng tạo, tư duy logic và khả năng giải quyết vấn đề qua các dự án khoa học thú vị. Thông qua các hoạt động này, các em được khơi dậy niềm đam mê với môn học và phát triển kỹ năng làm việc nhóm.',
+                image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3,
+                title: 'Kết quả học tập và thi đua tháng 6',
+                category: 'Cập nhật',
+                date: '08/06/2026',
+                excerpt: 'Nhà trường công bố các lớp xuất sắc, học sinh tiên tiến và các giải thưởng nổi bật.',
+                content: 'Nhà trường vui mừng công bố kết quả học tập và các danh hiệu thi đua của học sinh trong tháng 6, thể hiện tinh thần nỗ lực và tiến bộ của các em. Nhiều lớp và cá nhân đã đạt thành tích xuất sắc, góp phần lan tỏa phong trào học tập tốt và rèn luyện đạo đức.',
+                image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        function getPosts() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultPosts));
+                return defaultPosts;
+            }
+            return JSON.parse(saved);
+        }
+
+        function getStats() {
+            const saved = localStorage.getItem(STATS_KEY);
+            if (saved) return JSON.parse(saved);
+            return { students: 420, teachers: 35, staff: 18 };
+        }
+
+        function renderStats() {
+            const studentEl = document.getElementById('homeStudentCount');
+            if (!studentEl) return;
+            const stats = getStats();
+            studentEl.textContent = stats.students;
+        }
+
+        function renderPosts() {
+            const posts = getPosts();
+            const grid = document.getElementById('newsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            posts.forEach(post => {
+                const link = document.createElement('a');
+                link.className = 'news-item-link';
+                link.href = `article.html#${post.id}`;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.innerHTML = `
+                    <article class="news-item">
+                        <img src="${post.image}" alt="${post.title}">
+                        <div class="news-body">
+                            <span class="badge">${post.category}</span>
+                            <h3>${post.title}</h3>
+                            <p style="color: var(--muted); margin-top: 8px;">${post.excerpt}</p>
+                        </div>
+                    </article>
+                `;
+                grid.appendChild(link);
+            });
+        }
+
+        renderStats();
+        renderPosts();
+    </script>
+</body>
+</html>
