@@ -33,6 +33,25 @@
         margin: 18px 0;
         border-radius: 12px;
     }
+    #articleContent video,
+    #articleLead video {
+        max-width: 100%;
+        width: 100%;
+        display: block;
+        margin: 18px 0;
+        border-radius: 12px;
+    }
+    .video-wrap {
+        margin: 22px 0;
+        width: 100%;
+    }
+    .video-wrap iframe,
+    .video-wrap video {
+        width: 100%;
+        max-width: 100%;
+        height: 420px;
+        border-radius: 12px;
+    }
     .image-caption {
         color: var(--muted);
         font-size: 0.92rem;
@@ -50,6 +69,7 @@
             <h1 id="articleTitle"></h1>
             <div id="articleMeta"></div>
             <div id="articleLead"></div>
+            <div id="videoContainer" class="video-wrap hidden"></div>
             <div id="articleContent"></div>
             <div class="image-row" id="imageRow"></div>
             <a class="back" href="index.html">← Quay lại trang chủ</a>
@@ -80,6 +100,27 @@
             document.getElementById('articleMeta').textContent = `${post.category} • ${post.date}`;
             document.getElementById('articleLead').innerHTML = post.lead || '';
             document.getElementById('articleContent').innerHTML = post.content || '';
+
+            const videoContainer = document.getElementById('videoContainer');
+            if (post.video) {
+                const videoUrl = post.video.trim();
+                if (/youtu\.be|youtube\.com/i.test(videoUrl)) {
+                    const videoId = videoUrl.match(/[?&]v=([^&]+)/i) || videoUrl.match(/youtu\.be\/([^?&]+)/i);
+                    if (videoId && videoId[1]) {
+                        videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId[1]}" allowfullscreen frameborder="0"></iframe>`;
+                    } else {
+                        videoContainer.innerHTML = `<iframe src="${videoUrl}" allowfullscreen frameborder="0"></iframe>`;
+                    }
+                } else if (/\.(mp4|webm|ogg)(\?|$)/i.test(videoUrl) || /^https?:\/\/.*\.(mp4|webm|ogg)$/i.test(videoUrl)) {
+                    videoContainer.innerHTML = `<video controls><source src="${videoUrl}"></video>`;
+                } else {
+                    videoContainer.innerHTML = `<iframe src="${videoUrl}" allowfullscreen frameborder="0"></iframe>`;
+                }
+                videoContainer.classList.remove('hidden');
+            } else {
+                videoContainer.innerHTML = '';
+                videoContainer.classList.add('hidden');
+            }
 
             const imageRow = document.getElementById('imageRow');
             imageRow.innerHTML = '';

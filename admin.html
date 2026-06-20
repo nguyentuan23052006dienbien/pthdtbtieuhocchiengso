@@ -49,15 +49,24 @@
     .badge.warning { background: #fff7db; color: #b45309; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .form-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gallery-list { display: grid; gap: 8px; }
+    .gallery-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; }
     textarea { resize: vertical; min-height: 110px; }
     .hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
     button { background: var(--primary); color: #fff; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #eef5ff; color: var(--primary-dark); }
     .btn-delete { background: var(--danger); padding: 6px 10px; font-size: 0.85rem; }
+    .button-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .submit-btn { width: 100%; }
     .image-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .upload-preview { max-width: 100%; margin-top: 8px; border-radius: 10px; display: none; }
     .login-box { max-width: 420px; margin: 120px auto; background: #fff; padding: 32px; border-radius: 16px; box-shadow: var(--shadow); }
     .hidden { display: none; }
+    @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; } }
 
     @media (max-width: 980px) { .app-shell { grid-template-columns: 1fr; } .content-grid, .stats-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 640px) { .main { padding: 16px; } .content-grid, .stats-grid { grid-template-columns: 1fr; } }
@@ -109,6 +118,7 @@
                                 <th>Tiêu đề</th>
                                 <th>Ngày</th>
                                 <th>Trạng thái</th>
+                                <th>Sửa</th>
                                 <th>Xóa</th>
                             </tr>
                         </thead>
@@ -117,57 +127,170 @@
                 </div>
 
                 <div class="panel">
-                    <h3 style="margin-bottom: 12px;">Thêm tin tức mới</h3>
+                    <h3 style="margin-bottom: 12px;">Tạo bài viết mới</h3>
                     <div class="form-group">
-                        <label>Tiêu đề</label>
-                        <input id="newTitle" type="text" placeholder="Nhập tiêu đề">
+                        <label>Tiêu đề bài viết</label>
+                        <input id="newTitle" type="text" placeholder="Ví dụ: Đoàn kiểm định chất lượng giáo dục làm việc tại trường">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Danh mục</label>
+                            <select id="newCategory">
+                                <option>Thông báo</option>
+                                <option>Sự kiện</option>
+                                <option>Cập nhật</option>
+                                <option>Hoạt động</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngày đăng</label>
+                            <input id="newDate" type="text" placeholder="dd/mm/yyyy">
+                        </div>
+                        <div class="form-group">
+                            <label>Ảnh đại diện</label>
+                            <input id="newImage" type="text" placeholder="Dán URL ảnh">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>Danh mục</label>
-                        <select id="newCategory">
-                            <option>Thông báo</option>
-                            <option>Sự kiện</option>
-                            <option>Cập nhật</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Ngày</label>
-                        <input id="newDate" type="text" placeholder="dd/mm/yyyy">
-                    </div>
-                    <div class="form-group">
-                        <label>Ảnh chính</label>
-                        <input id="newImage" type="text" placeholder="Dán URL ảnh hoặc chọn file bên dưới">
-                        <input id="newImageFile" type="file" accept="image/*" style="margin-top: 8px;">
-                        <input id="newImageCaption" type="text" placeholder="Ghi chú hình ảnh (tùy chọn)" style="margin-top: 8px;">
+                        <label>Ảnh chính / ảnh đại diện</label>
+                        <input id="newImageFile" type="file" accept="image/*">
+                        <input id="newImageCaption" type="text" placeholder="Ghi chú ảnh chính (tùy chọn)" style="margin-top: 8px;">
                         <img id="newImagePreview" class="upload-preview" alt="Preview ảnh chính">
                     </div>
-                    <div class="form-group">
-                        <label>Tóm tắt</label>
-                        <textarea id="newExcerpt" rows="3" placeholder="Nhập tóm tắt bài viết"></textarea>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Ảnh phụ 1</label>
+                            <input id="newImage2" type="text" placeholder="URL ảnh phụ 1">
+                        </div>
+                        <div class="form-group">
+                            <label>Ghi chú ảnh phụ 1</label>
+                            <input id="newImage2Caption" type="text" placeholder="Ghi chú ảnh phụ 1">
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Ảnh phụ 2</label>
+                            <input id="newImage3" type="text" placeholder="URL ảnh phụ 2">
+                        </div>
+                        <div class="form-group">
+                            <label>Ghi chú ảnh phụ 2</label>
+                            <input id="newImage3Caption" type="text" placeholder="Ghi chú ảnh phụ 2">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>Nội dung chính</label>
-                        <textarea id="newContent" rows="12" placeholder="Nhập nội dung chi tiết theo kiểu bài báo..."></textarea>
-                        <p class="hint">Bạn có thể dán trực tiếp URL ảnh hoặc ảnh từ clipboard vào đây; hệ thống sẽ tự chuyển thành thẻ ảnh.</p>
+                        <label>Video bài viết</label>
+                        <input id="newVideo" type="text" placeholder="Dán URL YouTube / MP4 / video">
+                        <input id="newVideoFile" type="file" accept="video/*" style="margin-top: 8px;">
+                        <p class="hint">Bạn có thể chọn video từ máy hoặc dán URL.</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Tóm tắt ngắn</label>
+                        <textarea id="newExcerpt" rows="3" placeholder="Viết 1–2 câu ngắn gọn để giới thiệu bài viết"></textarea>
                     </div>
                     <div class="form-group">
                         <label>Phần mở đầu / dẫn dắt</label>
-                        <textarea id="newLead" rows="4" placeholder="Nhập đoạn dẫn mở đầu bài viết"></textarea>
+                        <textarea id="newLead" rows="4" placeholder="Nhập đoạn dẫn mở đầu cho bài viết"></textarea>
                     </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 12px;">
-                        <button type="button" id="convertImageBtn">Convert ảnh</button>
-                        <button type="button" id="insertImageTagBtn">Chèn &lt;img&gt;</button>
-                        <button type="button" id="pickLocalImageBtn">Chèn ảnh từ máy</button>
+                    <div class="form-group">
+                        <label>Nội dung chính</label>
+                        <textarea id="newContent" rows="14" placeholder="Nhập nội dung chi tiết. Bạn có thể dán ảnh URL hoặc ảnh trực tiếp vào đây."></textarea>
+                        <p class="hint">Mẹo: dán ảnh hoặc URL ảnh vào nội dung để hệ thống tự chèn thẻ ảnh.</p>
+                    </div>
+                    <div class="button-row">
+                        <button type="button" id="formatContentBtn" class="btn-secondary">Định dạng đoạn văn</button>
+                        <button type="button" id="convertImageBtn" class="btn-secondary">Chuyển URL ảnh thành &lt;img&gt;</button>
+                        <button type="button" id="insertImageTagBtn" class="btn-secondary">Chèn ảnh URL</button>
+                        <button type="button" id="pickLocalImageBtn" class="btn-secondary">Chèn ảnh từ máy</button>
+                        <button type="button" id="insertVideoBtn" class="btn-secondary">Chèn video URL</button>
+                        <button type="button" id="pickLocalVideoBtn" class="btn-secondary">Chèn video từ máy</button>
                     </div>
                     <input id="localImagePicker" type="file" accept="image/*" style="display:none;">
-                    <button id="addPostBtn">Đăng bài</button>
+                    <input id="localVideoPicker" type="file" accept="video/*" style="display:none;">
+                    <button id="addPostBtn" class="submit-btn">Đăng bài</button>
+                    <button id="cancelEditBtn" type="button" class="submit-btn btn-secondary hidden" style="margin-top: 8px;">Hủy sửa</button>
                 </div>
+            </section>
+
+            <section class="panel" style="margin-top: 18px;">
+                <h3 style="margin-bottom: 12px;">Nội dung trang chủ</h3>
+                <div class="config-grid">
+                    <div class="form-group">
+                        <label>Tên trường dòng 1</label>
+                        <input id="configSchoolName1" type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Tên trường dòng 2</label>
+                        <input id="configSchoolName2" type="text">
+                    </div>
+                </div>
+                <div class="config-grid">
+                    <div class="form-group"><label>Nav Giới thiệu</label><input id="configNavIntro" type="text"></div>
+                    <div class="form-group"><label>Nav Tin tức</label><input id="configNavNews" type="text"></div>
+                    <div class="form-group"><label>Nav Hình ảnh</label><input id="configNavGallery" type="text"></div>
+                    <div class="form-group"><label>Nav Liên hệ</label><input id="configNavContact" type="text"></div>
+                </div>
+                <div class="config-grid">
+                    <div class="form-group"><label>Tiêu đề hero</label><input id="configHeroTitle" type="text"></div>
+                    <div class="form-group"><label>Text hero</label><textarea id="configHeroSubtitle" rows="3"></textarea></div>
+                </div>
+                <div class="config-grid">
+                    <div class="form-group"><label>Nút hero 1</label><input id="configHeroPrimaryText" type="text"></div>
+                    <div class="form-group"><label>Link nút hero 1</label><input id="configHeroPrimaryHref" type="text"></div>
+                    <div class="form-group"><label>Nút hero 2</label><input id="configHeroSecondaryText" type="text"></div>
+                    <div class="form-group"><label>Link nút hero 2</label><input id="configHeroSecondaryHref" type="text"></div>
+                </div>
+                <div class="config-grid">
+                    <div class="form-group"><label>Tiêu đề giới thiệu</label><input id="configIntroTitle" type="text"></div>
+                    <div class="form-group"><label>Đoạn giới thiệu 1</label><textarea id="configIntroParagraph1" rows="4"></textarea></div>
+                    <div class="form-group"><label>Đoạn giới thiệu 2</label><textarea id="configIntroParagraph2" rows="4"></textarea></div>
+                </div>
+                <div class="config-grid">
+                    <div class="form-group"><label>Tiêu đề tin tức</label><input id="configNewsTitle" type="text"></div>
+                    <div class="form-group"><label>Tiêu đề thư viện</label><input id="configGalleryTitle" type="text"></div>
+                    <div class="form-group"><label>Tiêu đề liên hệ</label><input id="configContactTitle" type="text"></div>
+                </div>
+                <div class="config-grid">
+                    <div class="form-group"><label>Trường</label><input id="configContactSchool" type="text"></div>
+                    <div class="form-group"><label>Địa chỉ</label><input id="configContactAddress" type="text"></div>
+                    <div class="form-group"><label>Email</label><input id="configContactEmail" type="text"></div>
+                    <div class="form-group"><label>Điện thoại</label><input id="configContactPhone" type="text"></div>
+                    <div class="form-group"><label>Giờ làm việc</label><input id="configContactHours" type="text"></div>
+                </div>
+                <div class="config-grid">
+                    <div class="form-group"><label>Tiêu đề khung liên hệ</label><input id="configContactCardTitle" type="text"></div>
+                    <div class="form-group"><label>Nội dung khung liên hệ</label><textarea id="configContactCardText" rows="3"></textarea></div>
+                </div>
+                <div class="form-group">
+                    <label>Footer</label>
+                    <input id="configFooterText" type="text">
+                </div>
+            </section>
+
+            <section class="panel" style="margin-top: 18px;">
+                <h3 style="margin-bottom: 12px;">Ảnh trang chủ</h3>
+                <div class="config-grid">
+                    <div class="form-group">
+                        <label>Ảnh phần Giới thiệu</label>
+                        <input id="configIntroImage" type="text" placeholder="URL ảnh giới thiệu">
+                    </div>
+                    <div class="form-group">
+                        <label>Ảnh phần Liên hệ</label>
+                        <input id="configContactImage" type="text" placeholder="URL ảnh liên hệ">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Thư viện ảnh</label>
+                    <div class="gallery-list" id="galleryConfigList"></div>
+                    <button id="addGalleryInputBtn" type="button" class="btn-secondary" style="margin-top: 8px;">+ Thêm ảnh</button>
+                </div>
+                <button id="saveHomepageConfigBtn" type="button" class="submit-btn" style="margin-top: 8px;">Lưu nội dung & ảnh trang chủ</button>
             </section>
         </main>
     </div>
 
     <script>
         const STORAGE_KEY = 'schoolPosts';
+        const HOMEPAGE_CONFIG_KEY = 'schoolHomepageConfig';
         const ADMIN_USER = 'admin';
         const ADMIN_PASS = '123456';
 
@@ -179,7 +302,13 @@
         const imageInput = document.getElementById('newImageFile');
         const imagePreview = document.getElementById('newImagePreview');
         const localImagePicker = document.getElementById('localImagePicker');
+        const localVideoPicker = document.getElementById('localVideoPicker');
+        const videoInput = document.getElementById('newVideoFile');
         const contentEditor = document.getElementById('newContent');
+        const dateInput = document.getElementById('newDate');
+        const addPostBtn = document.getElementById('addPostBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        let editingPostId = null;
 
         function getPosts() {
             const saved = localStorage.getItem(STORAGE_KEY);
@@ -188,6 +317,75 @@
 
         function savePosts(posts) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        }
+
+        function getHomepageConfig() {
+            const saved = localStorage.getItem(HOMEPAGE_CONFIG_KEY);
+            const defaultConfig = {
+                introImage: 'image2.png',
+                contactImage: '',
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80'
+                ],
+                schoolNameLine1: 'TRƯỜNG PTDTBT',
+                schoolNameLine2: 'TIỂU HỌC CHIỀNG SƠ',
+                navIntro: 'Giới thiệu',
+                navNews: 'Tin tức',
+                navGallery: 'Hình ảnh',
+                navContact: 'Liên hệ',
+                heroTitle: 'Nuôi dưỡng tài năng<br>từ những bước chân đầu đời',
+                heroSubtitle: 'Trường PTDTBT Tiểu học Chiềng Sơ là nơi mỗi em được yêu thương, khuyến khích học tập và rèn luyện kỹ năng sống để trưởng thành và tự tin bước vào tương lai.',
+                heroPrimaryText: 'Tìm hiểu thêm',
+                heroPrimaryHref: '#gioithieu',
+                heroSecondaryText: 'Xem tin tức',
+                heroSecondaryHref: '#tintuc',
+                introTitle: 'Giới thiệu',
+                introParagraph1: 'Trường PTDTBT Tiểu học Chiềng Sơ là mái trường yêu thương, nơi các em học sinh được học tập trong môi trường an toàn, thân thiện và đầy cảm hứng. Nhà trường luôn quan tâm đến sự phát triển toàn diện về đạo đức, trí tuệ, thể chất và thẩm mỹ.',
+                introParagraph2: 'Với tinh thần “Học để biết, học để làm, học để chung sống và học để tự khẳng định mình”, đội ngũ giáo viên và học sinh cùng nhau xây dựng môi trường học tập tích cực, sáng tạo và gắn bó.',
+                newsTitle: 'Tin tức &amp; Thông báo',
+                galleryTitle: 'Thư viện ảnh',
+                contactTitle: 'Liên hệ',
+                contactSchool: 'PTDTBT Tiểu học Chiềng Sơ',
+                contactAddress: 'Xã Mường luân, tỉnh Điện Biên',
+                contactEmail: 'ptdtbt.chiengso@dienbien.edu.vn',
+                contactPhone: '0237 3 888 999',
+                contactHours: '7:00 - 17:00 (Thứ 2 - Thứ 7)',
+                contactCardTitle: 'Gửi tin nhắn',
+                contactCardText: 'Bạn có thể liên hệ với nhà trường để được hỗ trợ thêm thông tin về tuyển sinh, học tập, hoạt động trải nghiệm và các sự kiện của học sinh.',
+                footerText: '© 2026 Trường PTDTBT Tiểu học Chiềng Sơ. All rights reserved.'
+            };
+            if (!saved) return defaultConfig;
+            return { ...defaultConfig, ...JSON.parse(saved) };
+        }
+
+        function saveHomepageConfig(config) {
+            localStorage.setItem(HOMEPAGE_CONFIG_KEY, JSON.stringify(config));
+        }
+
+        function resetForm() {
+            editingPostId = null;
+            addPostBtn.textContent = 'Đăng bài';
+            cancelEditBtn.classList.add('hidden');
+            document.getElementById('newTitle').value = '';
+            document.getElementById('newCategory').value = 'Thông báo';
+            document.getElementById('newDate').value = '';
+            document.getElementById('newImage').value = '';
+            document.getElementById('newImageCaption').value = '';
+            document.getElementById('newImage2').value = '';
+            document.getElementById('newImage2Caption').value = '';
+            document.getElementById('newImage3').value = '';
+            document.getElementById('newImage3Caption').value = '';
+            document.getElementById('newVideo').value = '';
+            videoInput.value = '';
+            document.getElementById('newExcerpt').value = '';
+            document.getElementById('newLead').value = '';
+            document.getElementById('newContent').value = '';
+            imageInput.value = '';
+            imagePreview.src = '';
+            imagePreview.style.display = 'none';
         }
 
         function renderPosts() {
@@ -201,6 +399,7 @@
                     <td>${post.title}</td>
                     <td>${post.date}</td>
                     <td><span class="badge success">Đã đăng</span></td>
+                    <td><button class="btn-secondary" onclick="editPost(${post.id})">Sửa</button></td>
                     <td><button class="btn-delete" onclick="deletePost(${post.id})">Xóa</button></td>
                 `;
                 postTableBody.appendChild(row);
@@ -210,7 +409,38 @@
         function deletePost(id) {
             const posts = getPosts().filter(post => post.id !== id);
             savePosts(posts);
+            if (editingPostId === id) {
+                resetForm();
+            }
             renderPosts();
+        }
+
+        function editPost(id) {
+            const posts = getPosts();
+            const post = posts.find(item => item.id === id);
+            if (!post) return;
+
+            editingPostId = id;
+            addPostBtn.textContent = 'Lưu thay đổi';
+            cancelEditBtn.classList.remove('hidden');
+            document.getElementById('newTitle').value = post.title || '';
+            document.getElementById('newCategory').value = post.category || 'Thông báo';
+            document.getElementById('newDate').value = post.date || '';
+            document.getElementById('newImage').value = post.image || '';
+            document.getElementById('newImageCaption').value = post.imageCaption || '';
+            document.getElementById('newImage2').value = post.image2 || '';
+            document.getElementById('newImage2Caption').value = post.image2Caption || '';
+            document.getElementById('newImage3').value = post.image3 || '';
+            document.getElementById('newImage3Caption').value = post.image3Caption || '';
+            document.getElementById('newVideo').value = post.video || '';
+            videoInput.value = '';
+            document.getElementById('newExcerpt').value = post.excerpt || '';
+            document.getElementById('newLead').value = post.lead || '';
+            document.getElementById('newContent').value = post.content || '';
+            imageInput.value = '';
+            imagePreview.src = '';
+            imagePreview.style.display = 'none';
+            document.getElementById('newTitle').focus();
         }
 
         function insertHtmlAtCursor(textarea, html) {
@@ -230,12 +460,128 @@
             });
         }
 
+        function formatContentParagraphs(text) {
+            const paragraphs = text
+                .split(/\n\s*\n/)
+                .map(p => p.trim())
+                .filter(Boolean)
+                .map(p => `<p>${p.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim()}</p>`);
+            return paragraphs.join('\n');
+        }
+
         function readImageAsDataUrl(file) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
                 reader.onload = () => resolve(reader.result);
                 reader.readAsDataURL(file);
             });
+        }
+
+        function getVideoEmbedHtml(url) {
+            const trimmed = url.trim();
+            if (!trimmed) return '';
+            if (/youtu\.be|youtube\.com/i.test(trimmed)) {
+                const videoId = trimmed.match(/[?&]v=([^&]+)/i) || trimmed.match(/youtu\.be\/([^?&]+)/i);
+                if (videoId && videoId[1]) {
+                    return `<iframe src="https://www.youtube.com/embed/${videoId[1]}" allowfullscreen frameborder="0" style="width:100%;max-width:100%;height:420px;border-radius:12px;"></iframe>`;
+                }
+            }
+            if (/\.(mp4|webm|ogg)(\?|$)/i.test(trimmed) || /^https?:\/\/.*\.(mp4|webm|ogg)$/i.test(trimmed)) {
+                return `<video controls style="width:100%;max-width:100%;border-radius:12px;"> <source src="${trimmed}" /> </video>`;
+            }
+            return `<iframe src="${trimmed}" allowfullscreen frameborder="0" style="width:100%;max-width:100%;height:420px;border-radius:12px;"></iframe>`;
+        }
+
+        function setTodayDate() {
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
+            dateInput.value = `${day}/${month}/${year}`;
+        }
+
+        function loadHomepageConfigForm() {
+            const config = getHomepageConfig();
+            document.getElementById('configSchoolName1').value = config.schoolNameLine1 || '';
+            document.getElementById('configSchoolName2').value = config.schoolNameLine2 || '';
+            document.getElementById('configNavIntro').value = config.navIntro || '';
+            document.getElementById('configNavNews').value = config.navNews || '';
+            document.getElementById('configNavGallery').value = config.navGallery || '';
+            document.getElementById('configNavContact').value = config.navContact || '';
+            document.getElementById('configHeroTitle').value = config.heroTitle || '';
+            document.getElementById('configHeroSubtitle').value = config.heroSubtitle || '';
+            document.getElementById('configHeroPrimaryText').value = config.heroPrimaryText || '';
+            document.getElementById('configHeroPrimaryHref').value = config.heroPrimaryHref || '';
+            document.getElementById('configHeroSecondaryText').value = config.heroSecondaryText || '';
+            document.getElementById('configHeroSecondaryHref').value = config.heroSecondaryHref || '';
+            document.getElementById('configIntroTitle').value = config.introTitle || '';
+            document.getElementById('configIntroParagraph1').value = config.introParagraph1 || '';
+            document.getElementById('configIntroParagraph2').value = config.introParagraph2 || '';
+            document.getElementById('configNewsTitle').value = config.newsTitle || '';
+            document.getElementById('configGalleryTitle').value = config.galleryTitle || '';
+            document.getElementById('configContactTitle').value = config.contactTitle || '';
+            document.getElementById('configContactSchool').value = config.contactSchool || '';
+            document.getElementById('configContactAddress').value = config.contactAddress || '';
+            document.getElementById('configContactEmail').value = config.contactEmail || '';
+            document.getElementById('configContactPhone').value = config.contactPhone || '';
+            document.getElementById('configContactHours').value = config.contactHours || '';
+            document.getElementById('configContactCardTitle').value = config.contactCardTitle || '';
+            document.getElementById('configContactCardText').value = config.contactCardText || '';
+            document.getElementById('configFooterText').value = config.footerText || '';
+            document.getElementById('configIntroImage').value = config.introImage || '';
+            document.getElementById('configContactImage').value = config.contactImage || '';
+            const galleryList = document.getElementById('galleryConfigList');
+            galleryList.innerHTML = '';
+            const images = config.galleryImages && config.galleryImages.length ? config.galleryImages : [''];
+            images.forEach((url, index) => {
+                const row = document.createElement('div');
+                row.className = 'gallery-row';
+                row.innerHTML = `
+                    <input type="text" class="gallery-url-input" value="${url}" placeholder="URL ảnh thư viện ${index + 1}">
+                    <button type="button" class="btn-delete remove-gallery-btn">Xóa</button>
+                `;
+                galleryList.appendChild(row);
+            });
+        }
+
+        function saveHomepageConfigFromForm() {
+            const galleryInputs = Array.from(document.querySelectorAll('.gallery-url-input'));
+            const galleryImages = galleryInputs
+                .map(input => input.value.trim())
+                .filter(Boolean);
+            const config = {
+                schoolNameLine1: document.getElementById('configSchoolName1').value.trim(),
+                schoolNameLine2: document.getElementById('configSchoolName2').value.trim(),
+                navIntro: document.getElementById('configNavIntro').value.trim(),
+                navNews: document.getElementById('configNavNews').value.trim(),
+                navGallery: document.getElementById('configNavGallery').value.trim(),
+                navContact: document.getElementById('configNavContact').value.trim(),
+                heroTitle: document.getElementById('configHeroTitle').value.trim(),
+                heroSubtitle: document.getElementById('configHeroSubtitle').value.trim(),
+                heroPrimaryText: document.getElementById('configHeroPrimaryText').value.trim(),
+                heroPrimaryHref: document.getElementById('configHeroPrimaryHref').value.trim(),
+                heroSecondaryText: document.getElementById('configHeroSecondaryText').value.trim(),
+                heroSecondaryHref: document.getElementById('configHeroSecondaryHref').value.trim(),
+                introTitle: document.getElementById('configIntroTitle').value.trim(),
+                introParagraph1: document.getElementById('configIntroParagraph1').value.trim(),
+                introParagraph2: document.getElementById('configIntroParagraph2').value.trim(),
+                newsTitle: document.getElementById('configNewsTitle').value.trim(),
+                galleryTitle: document.getElementById('configGalleryTitle').value.trim(),
+                contactTitle: document.getElementById('configContactTitle').value.trim(),
+                contactSchool: document.getElementById('configContactSchool').value.trim(),
+                contactAddress: document.getElementById('configContactAddress').value.trim(),
+                contactEmail: document.getElementById('configContactEmail').value.trim(),
+                contactPhone: document.getElementById('configContactPhone').value.trim(),
+                contactHours: document.getElementById('configContactHours').value.trim(),
+                contactCardTitle: document.getElementById('configContactCardTitle').value.trim(),
+                contactCardText: document.getElementById('configContactCardText').value.trim(),
+                footerText: document.getElementById('configFooterText').value.trim(),
+                introImage: document.getElementById('configIntroImage').value.trim() || 'image2.png',
+                contactImage: document.getElementById('configContactImage').value.trim(),
+                galleryImages: galleryImages.length ? galleryImages : ['']
+            };
+            saveHomepageConfig(config);
+            alert('Đã lưu nội dung và ảnh trang chủ!');
         }
 
         async function handleContentPaste(event) {
@@ -263,9 +609,14 @@
         async function addPost() {
             const title = document.getElementById('newTitle').value.trim();
             const category = document.getElementById('newCategory').value;
-            const date = document.getElementById('newDate').value.trim();
+            const date = document.getElementById('newDate').value.trim() || dateInput.value.trim();
             let image = document.getElementById('newImage').value.trim();
             const imageCaption = document.getElementById('newImageCaption').value.trim();
+            const image2 = document.getElementById('newImage2').value.trim();
+            const image2Caption = document.getElementById('newImage2Caption').value.trim();
+            const image3 = document.getElementById('newImage3').value.trim();
+            const image3Caption = document.getElementById('newImage3Caption').value.trim();
+            let video = document.getElementById('newVideo').value.trim();
             const excerpt = document.getElementById('newExcerpt').value.trim();
             const content = document.getElementById('newContent').value.trim();
             const lead = document.getElementById('newLead').value.trim();
@@ -278,9 +629,12 @@
             if (imageInput.files[0]) {
                 image = await readImageAsDataUrl(imageInput.files[0]);
             }
+            if (videoInput.files[0]) {
+                video = await readImageAsDataUrl(videoInput.files[0]);
+            }
             const posts = getPosts();
-            const newPost = {
-                id: Date.now(),
+
+            const postData = {
                 title,
                 category,
                 date,
@@ -288,22 +642,36 @@
                 content,
                 lead,
                 image: image || 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80',
-                imageCaption: imageCaption || ''
+                imageCaption: imageCaption || '',
+                image2: image2 || '',
+                image2Caption: image2Caption || '',
+                image3: image3 || '',
+                image3Caption: image3Caption || '',
+                video: video || ''
+            };
+
+            if (editingPostId) {
+                const updatedPosts = posts.map(post =>
+                    post.id === editingPostId
+                        ? { ...post, ...postData }
+                        : post
+                );
+                savePosts(updatedPosts);
+                renderPosts();
+                resetForm();
+                alert('Cập nhật bài viết thành công!');
+                return;
+            }
+
+            const newPost = {
+                id: Date.now(),
+                ...postData
             };
 
             posts.unshift(newPost);
             savePosts(posts);
             renderPosts();
-            document.getElementById('newTitle').value = '';
-            document.getElementById('newCategory').value = 'Thông báo';
-            document.getElementById('newDate').value = '';
-            document.getElementById('newImage').value = '';
-            document.getElementById('newImageCaption').value = '';
-            imageInput.value = '';
-            imagePreview.style.display = 'none';
-            document.getElementById('newExcerpt').value = '';
-            document.getElementById('newContent').value = '';
-            document.getElementById('newLead').value = '';
+            resetForm();
             alert('Đăng bài thành công!');
         }
 
@@ -314,6 +682,8 @@
                 loginScreen.classList.add('hidden');
                 adminPanel.classList.remove('hidden');
                 loginError.style.display = 'none';
+                setTodayDate();
+                loadHomepageConfigForm();
                 renderPosts();
             } else {
                 loginError.style.display = 'block';
@@ -328,6 +698,10 @@
         });
         contentEditor.addEventListener('paste', handleContentPaste);
 
+        document.getElementById('formatContentBtn').addEventListener('click', () => {
+            contentEditor.value = formatContentParagraphs(contentEditor.value);
+        });
+
         document.getElementById('convertImageBtn').addEventListener('click', () => {
             contentEditor.value = convertPastedImageUrls(contentEditor.value);
         });
@@ -339,8 +713,21 @@
             insertHtmlAtCursor(contentEditor, tag);
         });
 
+        document.getElementById('insertVideoBtn').addEventListener('click', () => {
+            const url = prompt('Dán URL video hoặc YouTube vào đây:');
+            if (!url) return;
+            const html = getVideoEmbedHtml(url);
+            if (html) {
+                insertHtmlAtCursor(contentEditor, html);
+            }
+        });
+
         document.getElementById('pickLocalImageBtn').addEventListener('click', () => {
             localImagePicker.click();
+        });
+
+        document.getElementById('pickLocalVideoBtn').addEventListener('click', () => {
+            localVideoPicker.click();
         });
 
         localImagePicker.addEventListener('change', async () => {
@@ -351,8 +738,40 @@
             localImagePicker.value = '';
         });
 
+        localVideoPicker.addEventListener('change', async () => {
+            const file = localVideoPicker.files[0];
+            if (!file) return;
+            const dataUrl = await readImageAsDataUrl(file);
+            insertHtmlAtCursor(
+                contentEditor,
+                `<video controls style="width:100%;max-width:100%;border-radius:12px;"> <source src="${dataUrl}" type="${file.type || 'video/mp4'}"> </video>`
+            );
+            localVideoPicker.value = '';
+        });
+
+        addPostBtn.addEventListener('click', addPost);
+        cancelEditBtn.addEventListener('click', resetForm);
         document.getElementById('addPostBtn').addEventListener('click', addPost);
+        document.getElementById('saveHomepageConfigBtn').addEventListener('click', saveHomepageConfigFromForm);
+        document.getElementById('addGalleryInputBtn').addEventListener('click', () => {
+            const galleryList = document.getElementById('galleryConfigList');
+            const row = document.createElement('div');
+            row.className = 'gallery-row';
+            row.innerHTML = `
+                <input type="text" class="gallery-url-input" value="" placeholder="URL ảnh thư viện mới">
+                <button type="button" class="btn-delete remove-gallery-btn">Xóa</button>
+            `;
+            galleryList.appendChild(row);
+        });
+
+        document.getElementById('galleryConfigList').addEventListener('click', (event) => {
+            if (event.target.classList.contains('remove-gallery-btn')) {
+                event.target.closest('.gallery-row').remove();
+            }
+        });
+
         window.deletePost = deletePost;
+        window.editPost = editPost;
     </script>
 </body>
 </html>

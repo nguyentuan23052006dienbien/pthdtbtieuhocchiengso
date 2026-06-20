@@ -89,14 +89,21 @@
     }
 
     .brand-logo {
-        width: 54px;
-        height: 54px;
+        width: 56px;
+        height: 56px;
         border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
         background: linear-gradient(135deg, #e9f3ff, #d2e7ff);
         display: grid;
         place-items: center;
-        font-weight: 700;
-        color: var(--primary-dark);
+    }
+
+    .brand-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
     }
 
     .brand h1 {
@@ -137,7 +144,7 @@
         overflow: hidden;
         background:
             linear-gradient(rgba(5, 26, 58, 0.72), rgba(5, 26, 58, 0.72)),
-            url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1400&q=80') center/cover;
+            url('image.png') center/cover;
     }
 
     .hero::after {
@@ -338,6 +345,35 @@
         padding: 24px;
     }
 
+    .contact-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .map-section {
+        width: min(1200px, 92%);
+        margin: 0 auto 48px;
+    }
+
+    .map-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px;
+    }
+
+    .map-frame {
+        width: 100%;
+        height: 520px;
+        border: 0;
+        border-radius: 12px;
+        display: block;
+    }
+
     footer {
         background: #0a2747;
         color: #dcecff;
@@ -396,7 +432,7 @@
 </head>
 <body>
     <div class="top-bar">
-        <span>📍 Chiềng Sơ, tỉnh Điện Biên</span>
+        <span>📍<a href="https://maps.app.goo.gl/qEDwDWi4bqUqK1uD8" target="_blank"> Mường Luân , tỉnh Điện Biên</a></span>
         <div class="top-actions">
             <a href="#lienhe">Liên hệ</a>
             <a href="admin.html">Quản trị</a>
@@ -406,14 +442,14 @@
     <header>
         <div class="header-inner">
             <a class="brand" href="#top">
-                <div class="brand-logo">C</div>
-                <h1>TRƯỜNG PTDTBT<br>TIỂU HỌC CHIỀNG SƠ</h1>
+                <div class="brand-logo"><img src="logo.png" alt="Logo trường"></div>
+                <h1><span id="schoolNameLine1">TRƯỜNG PTDTBT</span><br><span id="schoolNameLine2">TIỂU HỌC CHIỀNG SƠ</span></h1>
             </a>
             <nav>
-                <a href="#gioithieu">Giới thiệu</a>
-                <a href="#tintuc">Tin tức</a>
-                <a href="#hinhanh">Hình ảnh</a>
-                <a href="#lienhe">Liên hệ</a>
+                <a id="navIntro" href="#gioithieu">Giới thiệu</a>
+                <a id="navNews" href="#tintuc">Tin tức</a>
+                <a id="navGallery" href="#hinhanh">Hình ảnh</a>
+                <a id="navContact" href="#lienhe">Liên hệ</a>
                 <a class="nav-btn" href="admin.html">Trang quản trị</a>
             </nav>
         </div>
@@ -422,11 +458,11 @@
     <section class="hero" id="top">
         <div class="hero-content">
             <div>
-                <h2>Chắp cánh ước mơ<br>cho học sinh thân yêu</h2>
-                <p>Trường PTDTBT Tiểu học Chiềng Sơ luôn đồng hành cùng học sinh trong môi trường học tập an toàn, sáng tạo và phát triển toàn diện tại tỉnh Điện Biên.</p>
+                <h2 id="heroTitle">Nuôi dưỡng tài năng<br>từ những bước chân đầu đời</h2>
+                <p id="heroSubtitle">Trường PTDTBT Tiểu học Chiềng Sơ là nơi mỗi em được yêu thương, khuyến khích học tập và rèn luyện kỹ năng sống để trưởng thành và tự tin bước vào tương lai.</p>
                 <div class="hero-actions">
-                    <a class="primary-btn" href="#gioithieu">Tìm hiểu thêm</a>
-                    <a class="outline-btn" href="#tintuc">Xem tin tức</a>
+                    <a class="primary-btn" id="heroPrimaryBtn" href="#gioithieu">Tìm hiểu thêm</a>
+                    <a class="outline-btn" id="heroSecondaryBtn" href="#tintuc">Xem tin tức</a>
                 </div>
             </div>
         </div>
@@ -434,84 +470,111 @@
     <section id="gioithieu" class="container">
         <div class="about-grid">
             <div class="card">
-                <h2 class="section-title">Giới thiệu</h2>
-                <p style="color: var(--muted); line-height: 1.8; margin-top: 18px;">
-                    Trường PTDTBT Tiểu học Chiềng Sơ là nơi mỗi học sinh được quan tâm, yêu thương và khích lệ phát triển năng lực bản thân. Nhà trường luôn chú trọng giáo dục đạo đức, kỹ năng sống, tinh thần trách nhiệm và tinh thần đoàn kết.
+                <h2 class="section-title" id="introTitle">Giới thiệu</h2>
+                <p id="introParagraph1" style="color: var(--muted); line-height: 1.8; margin-top: 18px;">
+                    Trường PTDTBT Tiểu học Chiềng Sơ là mái trường yêu thương, nơi các em học sinh được học tập trong môi trường an toàn, thân thiện và đầy cảm hứng. Nhà trường luôn quan tâm đến sự phát triển toàn diện về đạo đức, trí tuệ, thể chất và thẩm mỹ.
                 </p>
-                <p style="color: var(--muted); line-height: 1.8; margin-top: 12px;">
-                    Với phương châm “Học để biết, học để làm, học để chung sống và học để tự khẳng định mình”, nhà trường tạo dựng môi trường học tập tích cực, năng động và sáng tạo.
+                <p id="introParagraph2" style="color: var(--muted); line-height: 1.8; margin-top: 12px;">
+                    Với tinh thần “Học để biết, học để làm, học để chung sống và học để tự khẳng định mình”, đội ngũ giáo viên và học sinh cùng nhau xây dựng môi trường học tập tích cực, sáng tạo và gắn bó.
                 </p>
             </div>
-            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80" alt="Học sinh học tập">
+            <img id="introImage" src="image2.png" alt="Học sinh hoạt động tại trường">
         </div>
     </section>
 
     <section id="tintuc" class="container">
-        <h2 class="section-title">Tin tức &amp; Thông báo</h2>
+        <h2 class="section-title" id="newsTitle">Tin tức & Thông báo</h2>
         <div class="news-grid" id="newsGrid"></div>
     </section>
 
     <section id="hinhanh" class="container">
-        <h2 class="section-title">Thư viện ảnh</h2>
-        <div class="gallery-grid">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Ảnh 1">
-            <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80" alt="Ảnh 2">
-            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="Ảnh 3">
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Ảnh 4">
-        </div>
+        <h2 class="section-title" id="galleryTitle">Thư viện ảnh</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
     <section id="lienhe" class="container">
-        <h2 class="section-title">Liên hệ</h2>
+        <h2 class="section-title" id="contactTitle">Liên hệ</h2>
         <div class="contact-grid">
             <div class="contact-card contact-list">
-                <p><strong>Trường:</strong> PTDTBT Tiểu học Chiềng Sơ</p>
-                <p><strong>Địa chỉ:</strong> Chiềng Sơ, thành phố Sơn La</p>
-                <p><strong>Email:</strong> contact@chiengso.edu.vn</p>
-                <p><strong>Điện thoại:</strong> 0123 456 789</p>
-                <p><strong>Giờ làm việc:</strong> 7:00 - 17:00 (Thứ 2 - Thứ 7)</p>
+                <p id="contactSchool"><strong>Trường:</strong> PTDTBT Tiểu học Chiềng Sơ</p>
+                <p id="contactAddress"><strong>Địa chỉ:</strong> Xã Mường luân, tỉnh Điện Biên</p>
+                <p id="contactEmail"><strong>Email:</strong> ptdtbt.chiengso@dienbien.edu.vn</p>
+                <p id="contactPhone"><strong>Điện thoại:</strong> 0237 3 888 999</p>
+                <p id="contactHours"><strong>Giờ làm việc:</strong> 7:00 - 17:00 (Thứ 2 - Thứ 7)</p>
             </div>
             <div class="contact-card">
-                <h3 style="margin-bottom: 10px;">Gửi tin nhắn</h3>
-                <p style="color: var(--muted);">Bạn có thể liên hệ với nhà trường để được hỗ trợ thêm thông tin về tuyển sinh, học tập và hoạt động ngoại khóa.</p>
+                <img id="contactImage" src="" alt="Ảnh liên hệ" style="display: none;">
+                <h3 id="contactCardTitle" style="margin-bottom: 10px;">Gửi tin nhắn</h3>
+                <p id="contactCardText" style="color: var(--muted);">Bạn có thể liên hệ với nhà trường để được hỗ trợ thêm thông tin về tuyển sinh, học tập, hoạt động trải nghiệm và các sự kiện của học sinh.</p>
             </div>
         </div>
     </section>
 
-    <footer>
+    <section class="map-section">
+        <div class="map-card">
+            <h2 class="section-title" style="margin-bottom: 16px;">Bản đồ</h2>
+            <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3717.7850000183716!2d103.40975527557433!3d21.27997648043298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x312d825a90000001%3A0x8a8fb5fe2c0787a0!2zVHLGsOG7nW5nIFRp4buDdSBI4buNYyBDaGnhu4FuZyBTxqE!5e0!3m2!1svi!2s!4v1781920916975!5m2!1svi!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <footer id="footerText">
         © 2026 Trường PTDTBT Tiểu học Chiềng Sơ. All rights reserved.
     </footer>
 
     <script>
         const STORAGE_KEY = 'schoolPosts';
         const STATS_KEY = 'schoolStats';
+        const HOMEPAGE_CONFIG_KEY = 'schoolHomepageConfig';
         const defaultPosts = [
             {
                 id: 1,
-                title: 'Hoạt động ngoại khóa hè 2026',
+                title: 'Đoàn đánh giá ngoài của Sở Giáo dục làm việc tại trường',
                 category: 'Thông báo',
-                date: '15/06/2026',
-                excerpt: 'Các em học sinh sẽ tham gia nhiều hoạt động vui chơi, trải nghiệm và rèn kỹ năng cần thiết.',
-                content: 'Trong thời gian hè, trường tổ chức nhiều hoạt động trải nghiệm, vui chơi và rèn kỹ năng sống cho học sinh, giúp các em phát triển toàn diện hơn. Những hoạt động này không chỉ giúp các em thư giãn sau năm học mà còn tạo cơ hội để các em giao lưu và bồi dưỡng tinh thần trách nhiệm.',
-                image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80'
-            },
-            {
-                id: 2,
-                title: 'Ngày hội STEM dành cho học sinh tiểu học',
-                category: 'Sự kiện',
-                date: '12/06/2026',
-                excerpt: 'Những dự án sáng tạo và thử thách khoa học được tổ chức nhằm phát huy năng lực của học sinh.',
-                content: 'Ngày hội STEM là cơ hội để học sinh thể hiện sự sáng tạo, tư duy logic và khả năng giải quyết vấn đề qua các dự án khoa học thú vị. Thông qua các hoạt động này, các em được khơi dậy niềm đam mê với môn học và phát triển kỹ năng làm việc nhóm.',
+                date: '18/06/2026',
+                excerpt: 'Trường PTDTBT Tiểu học Chiềng Sơ long trọng đón tiếp Đoàn đánh giá ngoài về kiểm định chất lượng giáo dục.',
+                lead: 'Trong không khí trang trọng và nghiêm túc, nhà trường đã phối hợp chặt chẽ với Đoàn đánh giá ngoài để báo cáo quá trình xây dựng, quản lý và phát triển giáo dục.',
+                content: 'Trong không khí trang trọng và nghiêm túc, Trường PTDTBT Tiểu học Chiềng Sơ đã long trọng đón tiếp Đoàn đánh giá ngoài về kiểm định chất lượng giáo dục và công nhận trường đạt chuẩn quốc gia. Buổi làm việc diễn ra tại phòng họp nhà trường với sự tham gia của Ban Giám hiệu, giáo viên và các thành viên trong đoàn đánh giá. Tại đây, Hiệu trưởng đã báo cáo tổng quan về quá trình xây dựng và phát triển, công tác quản lý, giảng dạy cũng như những kết quả nổi bật đã đạt được trong thời gian qua. Đoàn đánh giá ngoài đã tiến hành nghiên cứu hồ sơ, trao đổi chuyên môn và đề xuất các định hướng tiếp tục nâng cao chất lượng giáo dục của nhà trường.',
                 image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'
             },
             {
+                id: 2,
+                title: 'Tập thể giáo viên nữ tại trường lan tỏa năng lượng và sự gắn kết',
+                category: 'Hoạt động',
+                date: '16/06/2026',
+                excerpt: 'Hình ảnh tập thể giáo viên nữ thể hiện sự năng động, đoàn kết và tinh thần trách nhiệm trong công tác giáo dục.',
+                lead: 'Bức ảnh tập thể giáo viên nữ không chỉ lưu giữ khoảnh khắc đáng nhớ mà còn phản ánh tinh thần sẻ chia và sự gắn bó của đội ngũ nhà trường.',
+                content: 'Những hình ảnh tập thể giáo viên nữ tại trường đã để lại nhiều cảm xúc đẹp về tinh thần đoàn kết, sự tận tâm và trách nhiệm trong công việc. Các cô giáo luôn là những người thầy, người cô đáng kính, luôn tận tâm với học sinh và đồng hành cùng nhà trường trong từng hoạt động. Từ những buổi học, các hoạt động ngoại khóa đến các sự kiện trọng đại, đội ngũ giáo viên nữ luôn đóng vai trò quan trọng trong việc lan tỏa năng lượng tích cực và xây dựng môi trường học đường thân thiện.',
+                image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80'
+            },
+            {
                 id: 3,
-                title: 'Kết quả học tập và thi đua tháng 6',
+                title: 'Lan tỏa yêu thương trong các hoạt động sẻ chia của học sinh',
+                category: 'Sự kiện',
+                date: '14/06/2026',
+                excerpt: 'Các em học sinh tham gia các hoạt động trao yêu thương, thể hiện tinh thần nhân ái và trách nhiệm với cộng đồng.',
+                lead: 'Nhiều hoạt động thiết thực đã được tổ chức nhằm khơi gợi lòng nhân ái, tinh thần đoàn kết và trách nhiệm với xã hội trong các em học sinh.',
+                content: 'Thời gian qua, nhà trường đã triển khai nhiều hoạt động lan tỏa yêu thương như chăm sóc cộng đồng, hỗ trợ các bạn học sinh có hoàn cảnh khó khăn và tham gia các chương trình từ thiện. Qua đó, các em học sinh được rèn luyện kỹ năng sống, hiểu được giá trị của lòng nhân ái và ý thức trách nhiệm với cộng đồng. Những khoảnh khắc sẻ chia không chỉ mang lại niềm vui cho người nhận mà còn giúp các em trưởng thành hơn trong tình yêu thương và tinh thần đồng cảm.',
+                image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4,
+                title: 'Không khí khai xuân rộn ràng tại trường',
                 category: 'Cập nhật',
-                date: '08/06/2026',
-                excerpt: 'Nhà trường công bố các lớp xuất sắc, học sinh tiên tiến và các giải thưởng nổi bật.',
-                content: 'Nhà trường vui mừng công bố kết quả học tập và các danh hiệu thi đua của học sinh trong tháng 6, thể hiện tinh thần nỗ lực và tiến bộ của các em. Nhiều lớp và cá nhân đã đạt thành tích xuất sắc, góp phần lan tỏa phong trào học tập tốt và rèn luyện đạo đức.',
-                image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80'
+                date: '10/06/2026',
+                excerpt: 'Nhà trường tổ chức các hoạt động chào xuân, tạo không khí vui tươi và đậm sắc màu mùa mới.',
+                lead: 'Mùa xuân mang đến cho học đường những khoảnh khắc rộn ràng, ấm áp và đầy cảm hứng để cùng nhau chào đón một năm mới tốt đẹp.',
+                content: 'Không khí khai xuân tại trường được tô điểm bằng những hoạt động vui tươi, sáng tạo và đầy ý nghĩa. Học sinh cùng giáo viên tham gia các sân chơi, trang trí môi trường học tập và chuẩn bị cho những hoạt động chào mừng năm mới. Bầu không khí thân thiện, năng động và tích cực đã góp phần tạo nên những kỷ niệm đáng nhớ cho toàn thể cán bộ, giáo viên và học sinh trong nhà trường.',
+                image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 5,
+                title: 'Các hoạt động trải nghiệm và rèn kỹ năng sống cho học sinh',
+                category: 'Hoạt động',
+                date: '05/06/2026',
+                excerpt: 'Học sinh được tham gia các trò chơi, trải nghiệm thực tế và phát triển năng lực bản thân.',
+                lead: 'Các hoạt động trải nghiệm giúp các em vận dụng kiến thức đã học vào thực tế, đồng thời phát triển sự tự tin và kỹ năng sống.',
+                content: 'Trong các buổi trải nghiệm, học sinh được tham gia nhiều hoạt động thú vị như làm việc nhóm, thử thách bản thân và khám phá thế giới xung quanh. Từ những nhiệm vụ đơn giản đến những hoạt động có tính chất sáng tạo, các em được khuyến khích quan sát, suy nghĩ và giải quyết vấn đề một cách chủ động. Đây là cơ hội để các em phát triển toàn diện, yêu quý môi trường và trưởng thành hơn mỗi ngày.',
+                image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80'
             }
         ];
 
@@ -528,6 +591,116 @@
             const saved = localStorage.getItem(STATS_KEY);
             if (saved) return JSON.parse(saved);
             return { students: 420, teachers: 35, staff: 18 };
+        }
+
+        function getHomepageConfig() {
+            const saved = localStorage.getItem(HOMEPAGE_CONFIG_KEY);
+            const defaultConfig = {
+                introImage: 'image2.png',
+                contactImage: '',
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80'
+                ],
+                schoolNameLine1: 'TRƯỜNG PTDTBT',
+                schoolNameLine2: 'TIỂU HỌC CHIỀNG SƠ',
+                navIntro: 'Giới thiệu',
+                navNews: 'Tin tức',
+                navGallery: 'Hình ảnh',
+                navContact: 'Liên hệ',
+                heroTitle: 'Nuôi dưỡng tài năng<br>từ những bước chân đầu đời',
+                heroSubtitle: 'Trường PTDTBT Tiểu học Chiềng Sơ là nơi mỗi em được yêu thương, khuyến khích học tập và rèn luyện kỹ năng sống để trưởng thành và tự tin bước vào tương lai.',
+                heroPrimaryText: 'Tìm hiểu thêm',
+                heroPrimaryHref: '#gioithieu',
+                heroSecondaryText: 'Xem tin tức',
+                heroSecondaryHref: '#tintuc',
+                introTitle: 'Giới thiệu',
+                introParagraph1: 'Trường PTDTBT Tiểu học Chiềng Sơ là mái trường yêu thương, nơi các em học sinh được học tập trong môi trường an toàn, thân thiện và đầy cảm hứng. Nhà trường luôn quan tâm đến sự phát triển toàn diện về đạo đức, trí tuệ, thể chất và thẩm mỹ.',
+                introParagraph2: 'Với tinh thần “Học để biết, học để làm, học để chung sống và học để tự khẳng định mình”, đội ngũ giáo viên và học sinh cùng nhau xây dựng môi trường học tập tích cực, sáng tạo và gắn bó.',
+                newsTitle: 'Tin tức & Thông báo',
+                galleryTitle: 'Thư viện ảnh',
+                contactTitle: 'Liên hệ',
+                contactSchool: 'PTDTBT Tiểu học Chiềng Sơ',
+                contactAddress: 'Xã Mường luân, tỉnh Điện Biên',
+                contactEmail: 'ptdtbt.chiengso@dienbien.edu.vn',
+                contactPhone: '0237 3 888 999',
+                contactHours: '7:00 - 17:00 (Thứ 2 - Thứ 7)',
+                contactCardTitle: 'Gửi tin nhắn',
+                contactCardText: 'Bạn có thể liên hệ với nhà trường để được hỗ trợ thêm thông tin về tuyển sinh, học tập, hoạt động trải nghiệm và các sự kiện của học sinh.',
+                footerText: '© 2026 Trường PTDTBT Tiểu học Chiềng Sơ. All rights reserved.'
+            };
+            if (!saved) return defaultConfig;
+            return { ...defaultConfig, ...JSON.parse(saved) };
+        }
+
+        function renderHomepageConfig() {
+            const config = getHomepageConfig();
+            const introImage = document.getElementById('introImage');
+            const contactImage = document.getElementById('contactImage');
+            const galleryGrid = document.getElementById('galleryGrid');
+
+            document.getElementById('schoolNameLine1').textContent = config.schoolNameLine1 || 'TRƯỜNG PTDTBT';
+            document.getElementById('schoolNameLine2').textContent = config.schoolNameLine2 || 'TIỂU HỌC CHIỀNG SƠ';
+            document.getElementById('navIntro').textContent = config.navIntro || 'Giới thiệu';
+            document.getElementById('navNews').textContent = config.navNews || 'Tin tức';
+            document.getElementById('navGallery').textContent = config.navGallery || 'Hình ảnh';
+            document.getElementById('navContact').textContent = config.navContact || 'Liên hệ';
+            document.getElementById('heroTitle').innerHTML = config.heroTitle || 'Nuôi dưỡng tài năng<br>từ những bước chân đầu đời';
+            document.getElementById('heroSubtitle').textContent = config.heroSubtitle || '';
+            const heroPrimary = document.getElementById('heroPrimaryBtn');
+            const heroSecondary = document.getElementById('heroSecondaryBtn');
+            if (heroPrimary) {
+                heroPrimary.textContent = config.heroPrimaryText || 'Tìm hiểu thêm';
+                heroPrimary.href = config.heroPrimaryHref || '#gioithieu';
+            }
+            if (heroSecondary) {
+                heroSecondary.textContent = config.heroSecondaryText || 'Xem tin tức';
+                heroSecondary.href = config.heroSecondaryHref || '#tintuc';
+            }
+            document.getElementById('introTitle').textContent = config.introTitle || 'Giới thiệu';
+            document.getElementById('introParagraph1').textContent = config.introParagraph1 || '';
+            document.getElementById('introParagraph2').textContent = config.introParagraph2 || '';
+            document.getElementById('newsTitle').textContent = config.newsTitle || 'Tin tức & Thông báo';
+            document.getElementById('galleryTitle').textContent = config.galleryTitle || 'Thư viện ảnh';
+            document.getElementById('contactTitle').textContent = config.contactTitle || 'Liên hệ';
+            document.getElementById('contactSchool').innerHTML = `<strong>Trường:</strong> ${config.contactSchool || ''}`;
+            document.getElementById('contactAddress').innerHTML = `<strong>Địa chỉ:</strong> ${config.contactAddress || ''}`;
+            document.getElementById('contactEmail').innerHTML = `<strong>Email:</strong> ${config.contactEmail || ''}`;
+            document.getElementById('contactPhone').innerHTML = `<strong>Điện thoại:</strong> ${config.contactPhone || ''}`;
+            document.getElementById('contactHours').innerHTML = `<strong>Giờ làm việc:</strong> ${config.contactHours || ''}`;
+            document.getElementById('contactCardTitle').textContent = config.contactCardTitle || 'Gửi tin nhắn';
+            document.getElementById('contactCardText').textContent = config.contactCardText || '';
+            document.getElementById('footerText').textContent = config.footerText || '';
+
+            if (introImage) {
+                introImage.src = config.introImage || 'image2.png';
+                introImage.alt = 'Ảnh giới thiệu';
+            }
+
+            if (contactImage) {
+                if (config.contactImage) {
+                    contactImage.src = config.contactImage;
+                    contactImage.alt = 'Ảnh liên hệ';
+                    contactImage.style.display = 'block';
+                } else {
+                    contactImage.removeAttribute('src');
+                    contactImage.style.display = 'none';
+                }
+            }
+
+            if (galleryGrid) {
+                galleryGrid.innerHTML = '';
+                const images = config.galleryImages || [];
+                images.forEach((src, index) => {
+                    if (!src) return;
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `Thư viện ảnh ${index + 1}`;
+                    galleryGrid.appendChild(img);
+                });
+            }
         }
 
         function renderStats() {
@@ -564,6 +737,7 @@
 
         renderStats();
         renderPosts();
+        renderHomepageConfig();
     </script>
 </body>
 </html>
